@@ -137,6 +137,8 @@ html[lang="en"] .body h2 { letter-spacing: 0; }
 .btn-color:hover { filter: brightness(1.08); }
 .btn-cat { background: linear-gradient(165deg, #ffeca9, var(--cat-gold)); color: var(--cat-ink); box-shadow: 0 3px 0 #ba784b; }
 .btn-cat:hover { filter: brightness(1.04); }
+.btn-starlight { background: linear-gradient(165deg, #3b8f7a, #1f6b5a); color: #fff; box-shadow: 0 3px 0 #164a3e; }
+.btn-starlight:hover { filter: brightness(1.08); }
 
 /* 準備中：不可點 */
 .soon { border-top-color: #9a93a8; background-color: #EDE6D8; }
