@@ -23,6 +23,16 @@
     b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
   });
 
+  var games = document.querySelectorAll(".game[href]");
+  var shuffle = document.getElementById("shuffle");
+  if (games.length) {
+    shuffle.hidden = false;
+    shuffle.addEventListener("click", function () {
+      var choice = games[Math.floor(Math.random() * games.length)];
+      window.location.assign(choice.href);
+    });
+  }
+
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (!saved && /^en\b/i.test(navigator.language || "")) saved = "en";
