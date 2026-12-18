@@ -1,98 +1,150 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#11162B">
-<meta name="description" content="阿斌的 AI 實驗工廠：謎匣、拾色帖、占卜小貓、星光超市，打開就能玩的小遊戲。">
-<!-- 網站名稱未定：頁首沿用三款遊戲頁尾既有的「阿斌的 AI 實驗工廠」，沒有另取新名字。 -->
-<title>阿斌的 AI 實驗工廠｜小遊戲</title>
-<link rel="icon" href="./img/mixia-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="description" content="阿斌的 AI 實驗工廠，免登入就能玩。挑戰謎匣的 108 道謎題、拾色帖、占卜小貓和星光超市，看看你和 AI 有多像。">
+  <title>阿斌的 AI 實驗工廠｜小遊戲</title>
+  <link rel="icon" type="image/svg+xml" href="./img/mascot.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true"></div>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <img src="./img/mixia-mark.svg" alt="" width="36" height="36">
-      <span data-en="A-Bin’s AI Experiment Factory">阿斌的 AI 實驗工廠</span>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <img src="./img/mascot.svg" alt="" width="78" height="42">
+        <span data-en="A-Bin’s AI Experiment Factory">阿斌的 AI 實驗工廠</span>
+      </div>
+      <a class="follow" href="https://x.com/adarobot666" rel="noopener noreferrer" target="_blank"
+         aria-label="在 X 追蹤阿斌 @adarobot666" data-label-en="Follow A-Bin on X @adarobot666">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M1 2h6.8l5.35 7.35L19.54 2H22l-7.72 8.88L23 22h-6.8l-5.84-7.68L3.65 22H1.2l8.03-9.2ZM4.5 3.76 17.1 20.3h2.4L6.95 3.76Z"/>
+        </svg>
+        <span data-en="Follow A-Bin">追蹤阿斌</span>
+      </a>
+      <div class="languages" role="group" aria-label="語言" data-label-en="Language">
+        <button type="button" data-lang="zh" lang="zh-Hant-TW" aria-label="繁體中文" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
     </div>
-    <div class="languages" role="group" aria-label="語言" data-label-en="Language">
-      <button type="button" data-lang="zh" lang="zh-Hant-TW" aria-pressed="true" aria-label="繁體中文">中</button>
-      <span aria-hidden="true">/</span>
-      <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="EN · English">EN</button>
-    </div>
-  </div>
-</header>
+  </header>
 
-<main class="app">
-  <section class="hero">
-    <h1 data-en="Little games, ready to play">打開就能玩的小遊戲</h1>
-    <p class="lead" data-en="Pick a game below. No sign-in needed, and your progress stays in your own browser.">從下面挑一款開始玩。不用登入，進度只存在你自己的瀏覽器裡。</p>
-  </section>
-
-  <section class="games" aria-label="遊戲列表" data-label-en="Games">
-    <article class="game" data-game="mixia">
-      <a class="thumb" href="https://redwakame.github.io/factory/" tabindex="-1" aria-hidden="true">
-        <img src="./img/mixia.jpg" width="720" height="758" alt="">
-      </a>
-      <div class="body">
-        <h2 data-en="Mystery Box · Deduction puzzles">謎匣｜推理闖關</h2>
-        <p class="desc" data-en="Read the story and clues. You get three guesses per puzzle to find the answer.">讀故事和線索，每關三次機會，推理出答案。</p>
-        <a class="btn btn-mixia" href="https://redwakame.github.io/factory/"><span data-en="Play">開始玩</span><span aria-hidden="true">→</span></a>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <img class="banner" src="./img/workshop.webp" width="2016" height="672" alt="" fetchpriority="high">
+      <div class="hero-copy">
+        <div class="kicker" lang="en">
+          <svg viewBox="0 0 28 24" width="26" height="23" aria-hidden="true" fill="currentColor">
+            <path d="M11 0q1 10 10 12-9 1-10 12Q9 13 0 12 10 10 11 0Zm12 0q1 5 5 6-4 0-5 6-1-6-5-6 4-1 5-6Z"/>
+          </svg>
+          A-BIN’S ARCADE
+        </div>
+        <h1 id="headline" data-en="Ready to play?">今天玩什麼？</h1>
+        <p data-en="No login needed.">免登入，即點即玩。</p>
+        <button class="shuffle" id="shuffle" type="button" hidden>
+          <svg viewBox="0 0 28 28" width="25" height="25" aria-hidden="true" fill="currentColor">
+            <g transform="rotate(-14 14 14)">
+              <rect x="3" y="3" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+              <circle cx="9" cy="9" r="1.85"/><circle cx="19" cy="9" r="1.85"/><circle cx="14" cy="14" r="1.85"/>
+              <circle cx="9" cy="19" r="1.85"/><circle cx="19" cy="19" r="1.85"/>
+            </g>
+          </svg>
+          <span data-en="Surprise me">隨機玩一款</span>
+        </button>
       </div>
-    </article>
+    </section>
 
-    <article class="game" data-game="color">
-      <a class="thumb" href="https://redwakame.github.io/factory/color/" tabindex="-1" aria-hidden="true">
-        <img src="./img/color.jpg" width="720" height="758" alt="" loading="lazy">
-      </a>
-      <div class="body">
-        <h2 data-en="Hue Note · Color matching">拾色帖 Hue Note｜調色挑戰</h2>
-        <p class="desc" data-en="Each round has one target color and five tries. Adjust hue, saturation and lightness to match it.">每輪一個目標色，五次機會。調整色相、飽和度和亮度，看看你能調得多像。</p>
-        <a class="btn btn-color" href="https://redwakame.github.io/factory/color/"><span data-en="Play">開始玩</span><span aria-hidden="true">→</span></a>
+    <section class="shelf" aria-labelledby="all-games">
+      <div class="section-heading">
+        <h2 id="all-games">
+          <svg width="35" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 11Q6 6 12 6h12q6 0 7 5l3 12c1 5-4 7-7 4l-5-5h-8l-5 5c-3 3-8 1-7-4Z" fill="#ffca48"/>
+            <path d="M8 14.5h7m-3.5-3.5v7"/><circle cx="22.7" cy="16.5" r="1.7" fill="currentColor" stroke="none"/>
+            <circle cx="26.2" cy="12.4" r="1.7" fill="currentColor" stroke="none"/>
+          </svg>
+          <span data-en="All games">全部遊戲</span>
+        </h2>
+        <p class="save-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/>
+          </svg>
+          <span data-en="Saved in this browser">進度只存在此瀏覽器</span>
+        </p>
       </div>
-    </article>
+      <ul class="games">
+        <li>
+          <a class="game mystery" href="https://redwakame.github.io/factory/" aria-labelledby="mystery-title mystery-action" aria-describedby="mystery-desc">
+            <div class="cover"><img src="./img/mystery.webp" width="640" height="357" alt=""></div>
+            <div class="info">
+              <div class="game-name">
+                <h3 id="mystery-title" data-en="Mystery Box">謎匣</h3>
+                <span class="tag" data-en="Mystery">推理闖關</span>
+              </div>
+              <p id="mystery-desc" data-en="Follow the clues and crack 108 cases.">從線索找出真相，挑戰 108 道謎題。</p>
+              <span class="play">
+                <svg viewBox="0 0 16 18" width="14" height="16" aria-hidden="true"><path d="M2 1Q0 0 0 3v12q0 3 3 1.5l11-6q3-1.5 0-3L3 1Z" fill="currentColor"/></svg>
+                <span id="mystery-action" data-en="Play">開始玩</span>
+              </span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="game hue" href="https://redwakame.github.io/factory/color/" aria-labelledby="hue-title hue-action" aria-describedby="hue-desc">
+            <div class="cover"><img src="./img/hue.webp" width="640" height="357" alt=""></div>
+            <div class="info">
+              <div class="game-name">
+                <h3 id="hue-title" data-en="Hue Note">拾色帖</h3>
+                <span class="tag" data-en="Color">調色挑戰</span>
+              </div>
+              <p id="hue-desc" data-en="Mix the target color in five tries or less.">五次機會，看看你能把顏色調得多像。</p>
+              <span class="play">
+                <svg viewBox="0 0 16 18" width="14" height="16" aria-hidden="true"><path d="M2 1Q0 0 0 3v12q0 3 3 1.5l11-6q3-1.5 0-3L3 1Z" fill="currentColor"/></svg>
+                <span id="hue-action" data-en="Play">開始玩</span>
+              </span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="game fortune" href="https://redwakame.github.io/factory/cat/" aria-labelledby="fortune-title fortune-action" aria-describedby="fortune-desc">
+            <div class="cover"><img src="./img/fortune.webp" width="640" height="357" alt=""></div>
+            <div class="info">
+              <div class="game-name">
+                <h3 id="fortune-title" data-en="Fortune Cat">占卜小貓</h3>
+                <span class="tag" data-en="Fortune">星座占卜</span>
+              </div>
+              <p id="fortune-desc" data-en="Draw a card to reveal today’s lucky color.">抽一張牌，讓小貓揭曉你的幸運色。</p>
+              <span class="play">
+                <svg viewBox="0 0 16 18" width="14" height="16" aria-hidden="true"><path d="M2 1Q0 0 0 3v12q0 3 3 1.5l11-6q3-1.5 0-3L3 1Z" fill="currentColor"/></svg>
+                <span id="fortune-action" data-en="Play">開始玩</span>
+              </span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="game market" href="https://redwakame.github.io/factory/personality/starlight-supermarket/" aria-labelledby="market-title market-action" aria-describedby="market-desc">
+            <div class="cover"><img src="./img/market.webp" width="640" height="357" alt=""></div>
+            <div class="info">
+              <div class="game-name">
+                <h3 id="market-title" data-en="Starlight Supermarket">星光超市</h3>
+                <span class="tag" data-en="Personality">人格測驗</span>
+              </div>
+              <p id="market-desc" data-en="Make 20 picks, then compare with your AI.">用 20 個選擇，看看你和 AI 有多像。</p>
+              <span class="play">
+                <svg viewBox="0 0 16 18" width="14" height="16" aria-hidden="true"><path d="M2 1Q0 0 0 3v12q0 3 3 1.5l11-6q3-1.5 0-3L3 1Z" fill="currentColor"/></svg>
+                <span id="market-action" data-en="Play">開始玩</span>
+              </span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-    <article class="game" data-game="cat">
-      <a class="thumb" href="https://redwakame.github.io/factory/cat/" tabindex="-1" aria-hidden="true">
-        <img src="./img/cat.jpg" width="720" height="758" alt="" loading="lazy">
-      </a>
-      <div class="body">
-        <h2 data-en="Fortune Cat · Today’s lucky color">占卜小貓｜今天的幸運色</h2>
-        <p class="desc" data-en="Choose a zodiac sign and let the cat shuffle. Draw today’s fortune and find your lucky color.">選一個星座，讓小貓替你洗牌。抽一張今日運勢，找出你的幸運色。</p>
-        <a class="btn btn-cat" href="https://redwakame.github.io/factory/cat/"><span data-en="Play">開始玩</span><span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-    <article class="game" data-game="personality">
-      <a class="thumb" href="https://redwakame.github.io/factory/personality/starlight-supermarket/" tabindex="-1" aria-hidden="true">
-        <img src="./img/starlight.jpg" width="406" height="406" alt="">
-      </a>
-      <div class="body">
-        <h2 data-en="Starlight Supermarket · Personality quiz">星光超市｜人格測驗</h2>
-        <p class="desc" data-en="Answer 20 questions to find your personality, then see how much you and your AI assistant are alike.">回答 20 題，找出你的人格，還能看看你和 AI 助理有多像。</p>
-        <a class="btn btn-starlight" href="https://redwakame.github.io/factory/personality/starlight-supermarket/"><span data-en="Play">開始玩</span><span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-  </section>
-</main>
-
-<footer class="footer">
-  <strong data-en="A-Bin’s AI Experiment Factory">阿斌的 AI 實驗工廠</strong>
-  <nav aria-label="作品連結" data-label-en="Games">
-    <a href="https://redwakame.github.io/factory/" data-en="Mystery Box">謎匣</a>
-    <a href="https://redwakame.github.io/factory/color/" data-en="Hue Note">拾色帖</a>
-    <a href="https://redwakame.github.io/factory/cat/" data-en="Fortune Cat">占卜小貓</a>
-    <a href="https://redwakame.github.io/factory/personality/starlight-supermarket/" data-en="Starlight Supermarket">星光超市</a>
-  </nav>
-  <a class="x-link" href="https://x.com/adarobot666" target="_blank" rel="noopener noreferrer" data-en="Follow @adarobot666 on X">在 X 追蹤 @adarobot666</a>
-  <p data-en="No sign-in and no personal data collected. Game progress stays in your browser on the game’s own site.">不用登入，不收集個人資料。遊戲進度存在你瀏覽器裡各遊戲原本的網站上。</p>
-</footer>
-
-<script src="./app.js"></script>
+  <footer class="wrap">
+    <p data-en="A-Bin’s AI Experiment Factory">阿斌的 AI 實驗工廠</p>
+    <a href="https://x.com/adarobot666" target="_blank" rel="noopener noreferrer" data-en="Follow @adarobot666 on X">在 X 追蹤 @adarobot666</a>
+  </footer>
 </body>
 </html>
