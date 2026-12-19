@@ -6,6 +6,21 @@
   <meta name="theme-color" content="#fffaf0">
   <meta name="description" content="阿斌的 AI 實驗工廠，免登入就能玩。挑戰謎匣的 108 道謎題、拾色帖、占卜小貓和星光超市，看看你和 AI 有多像。">
   <title>阿斌的 AI 實驗工廠｜小遊戲</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://play.muse-ai.cv/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="阿斌的 AI 實驗工廠｜A-Bin’s Arcade">
+  <meta property="og:description" content="四款小遊戲，免登入即玩。Four free games. Which one will you try first?">
+  <meta property="og:image" content="https://play.muse-ai.cv/img/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="黃金獵犬與貓咪並肩拿著遊戲手把，邀你來阿斌的遊戲大廳。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿斌的 AI 實驗工廠｜A-Bin’s Arcade">
+  <meta name="twitter:description" content="四款小遊戲，免登入即玩。Four free games. Which one will you try first?">
+  <meta name="twitter:image" content="https://play.muse-ai.cv/img/og.jpg">
+  <meta name="twitter:image:alt" content="黃金獵犬與貓咪並肩拿著遊戲手把，邀你來阿斌的遊戲大廳。">
   <link rel="icon" type="image/svg+xml" href="./img/mascot.svg">
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
@@ -24,17 +39,22 @@
         </svg>
         <span data-en="Follow A-Bin">追蹤阿斌</span>
       </a>
-      <button class="share share-header" id="share" type="button"
-              aria-label="複製分享連結" data-label-en="Copy share link">
-        <svg class="share-icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-          <path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/>
-        </svg>
-        <svg class="share-check" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12.5 10 17.5 19 7"/>
-        </svg>
-        <span class="share-label">分享</span>
-      </button>
+      <div class="share-actions" role="group" aria-label="邀請朋友" data-label-en="Invite friends">
+        <button class="share" type="button" id="share" data-action="share" aria-label="分享遊戲大廳" data-label-en="Share the arcade">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/>
+          </svg>
+          <span data-en="Share">分享</span>
+        </button>
+        <button class="share copy-link" type="button" data-action="copy" aria-label="複製連結" data-label-en="Copy link">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="8" y="8" width="13" height="13" rx="3"/>
+            <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+          </svg>
+          <span data-en="Copy link">複製連結</span>
+        </button>
+      </div>
       <div class="languages" role="group" aria-label="語言" data-label-en="Language">
         <button type="button" data-lang="zh" lang="zh-Hant-TW" aria-label="繁體中文" aria-pressed="true">中</button>
         <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
@@ -155,19 +175,33 @@
 
   <footer class="wrap">
     <p data-en="A-Bin’s AI Experiment Factory">阿斌的 AI 實驗工廠</p>
-    <button class="share share-footer" id="share-footer" type="button"
-            aria-label="複製分享連結" data-label-en="Copy share link">
-      <svg class="share-icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-        <path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/>
-      </svg>
-      <svg class="share-check" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M5 12.5 10 17.5 19 7"/>
-      </svg>
-      <span class="share-label">分享</span>
-    </button>
+    <div class="share-actions" role="group" aria-label="邀請朋友" data-label-en="Invite friends">
+      <button class="share" type="button" id="share-footer" data-action="share" aria-label="分享遊戲大廳" data-label-en="Share the arcade">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/>
+        </svg>
+        <span data-en="Share">分享</span>
+      </button>
+      <button class="share copy-link" type="button" data-action="copy" aria-label="複製連結" data-label-en="Copy link">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="8" y="8" width="13" height="13" rx="3"/>
+          <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+        </svg>
+        <span data-en="Copy link">複製連結</span>
+      </button>
+    </div>
     <a href="https://x.com/adarobot666" target="_blank" rel="noopener noreferrer" data-en="Follow @adarobot666 on X">在 X 追蹤 @adarobot666</a>
   </footer>
   <p class="share-toast" id="share-toast" role="status" aria-live="polite" hidden></p>
+  <dialog id="share-dialog" aria-labelledby="share-title" aria-describedby="share-help">
+    <h2 id="share-title" data-en="Invite friends">邀朋友一起玩</h2>
+    <p id="share-help" role="status"></p>
+    <textarea id="share-value" readonly rows="4" aria-label="分享內容" data-label-en="Text to share"></textarea>
+    <div class="share-actions">
+      <button type="button" class="share" id="copy-invite" data-en="Copy invitation">複製邀請文字</button>
+      <button type="button" class="share copy-link" id="close-share" data-en="Close">關閉</button>
+    </div>
+  </dialog>
 </body>
 </html>
