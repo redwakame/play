@@ -359,8 +359,7 @@ footer.wrap { margin-top: 38px; }
   h2 { gap: 5px; font-size: 19px; }
 }
 
-/* The fifth game spans the shelf, leaving the four existing cards in pairs. */
-.spotlight { grid-column: 1 / -1; }
+/* Standalone board game below the original game grid. */
 .paris {
   --accent: #146354; --edge: #0b463c; --tint: #dff5e9;
   display: grid;
