@@ -13,6 +13,7 @@
     nodes.forEach(function (el) { el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-zh"); });
     labelled.forEach(function (el) { el.setAttribute("aria-label", el.getAttribute(lang === "en" ? "data-label-en" : "data-label-zh")); });
     document.title = titles[lang];
+    document.querySelector('.game.paris').search = lang === 'en' ? '?lang=en' : '';
     document.querySelectorAll(".languages button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     });
@@ -92,8 +93,8 @@
   async function shareArcade() {
     clearStatus();
     var message = t(
-      '一起來阿斌的 AI 實驗工廠玩！四款免登入小遊戲，你想先挑戰哪一款？\nX @adarobot666',
-      'Join me at A-Bin’s Arcade! Four free games, no sign-in. Which one will you try first?\nX @adarobot666'
+      '一起來阿斌的 AI 實驗工廠玩！五款免登入小遊戲，你想先挑戰哪一款？\nX @adarobot666',
+      'Join me at A-Bin’s Arcade! Five free games, no sign-in. Which one will you try first?\nX @adarobot666'
     );
     if (typeof navigator.share === 'function') {
       try {

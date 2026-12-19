@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fffaf0">
-  <meta name="description" content="阿斌的 AI 實驗工廠，免登入就能玩。挑戰謎匣的 108 道謎題、拾色帖、占卜小貓和星光超市，看看你和 AI 有多像。">
+  <meta name="description" content="阿斌的 AI 實驗工廠，免登入就能玩。玩環遊世界・巴黎聖誕篇、謎匣、拾色帖、占卜小貓和星光超市。">
   <title>阿斌的 AI 實驗工廠｜小遊戲</title>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://play.muse-ai.cv/">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="阿斌的 AI 實驗工廠｜A-Bin’s Arcade">
-  <meta property="og:description" content="四款小遊戲，免登入即玩。Four free games. Which one will you try first?">
+  <meta property="og:description" content="五款小遊戲，免登入即玩。Five free games. Which one will you try first?">
   <meta property="og:image" content="https://play.muse-ai.cv/img/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="黃金獵犬與貓咪並肩拿著遊戲手把，邀你來阿斌的遊戲大廳。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="阿斌的 AI 實驗工廠｜A-Bin’s Arcade">
-  <meta name="twitter:description" content="四款小遊戲，免登入即玩。Four free games. Which one will you try first?">
+  <meta name="twitter:description" content="五款小遊戲，免登入即玩。Five free games. Which one will you try first?">
   <meta name="twitter:image" content="https://play.muse-ai.cv/img/og.jpg">
   <meta name="twitter:image:alt" content="黃金獵犬與貓咪並肩拿著遊戲手把，邀你來阿斌的遊戲大廳。">
   <link rel="icon" type="image/svg+xml" href="./img/mascot.svg">
@@ -101,10 +101,27 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/>
           </svg>
-          <span data-en="Saved in this browser">進度只存在此瀏覽器</span>
+          <span data-en="No cloud saves">進度不會上傳</span>
         </p>
       </div>
       <ul class="games">
+        <li class="spotlight">
+          <a class="game paris" href="https://redwakame.github.io/factory/paris/" aria-labelledby="paris-title paris-action" aria-describedby="paris-desc paris-save">
+            <div class="cover"><img src="./img/paris.webp" width="1586" height="992" alt=""></div>
+            <div class="info">
+              <div class="game-name">
+                <h3 id="paris-title"><span data-en="World Tour">環遊世界</span><span data-en="Christmas in Paris">巴黎聖誕篇</span></h3>
+                <span class="tag" data-en="Board game">策略桌遊</span>
+              </div>
+              <p id="paris-desc" data-en="Roll two dice, build hotels and take on three rivals in snowy Paris.">擲雙骰、蓋飯店，跟三位電腦對手爭奪巴黎地產。</p>
+              <span id="paris-save" data-en="36 rounds · No saves">36 回合 · 不存檔</span>
+              <span class="play">
+                <svg viewBox="0 0 16 18" width="14" height="16" aria-hidden="true"><path d="M2 1Q0 0 0 3v12q0 3 3 1.5l11-6q3-1.5 0-3L3 1Z" fill="currentColor"/></svg>
+                <span id="paris-action" data-en="Play">開始玩</span>
+              </span>
+            </div>
+          </a>
+        </li>
         <li>
           <a class="game mystery" href="https://redwakame.github.io/factory/" aria-labelledby="mystery-title mystery-action" aria-describedby="mystery-desc">
             <div class="cover"><img src="./img/mystery.webp" width="640" height="357" alt=""></div>
