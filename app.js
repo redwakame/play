@@ -20,7 +20,7 @@
   }
 
   document.querySelectorAll(".languages button").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    b.addEventListener("click", function () { clearStatus(); setLang(b.getAttribute("data-lang")); });
   });
 
   var games = document.querySelectorAll(".game[href]");
@@ -38,117 +38,87 @@
   if (!saved && /^en\b/i.test(navigator.language || "")) saved = "en";
   setLang(saved || "zh");
 
-  var shareButtons = Array.prototype.slice.call(document.querySelectorAll(".share"));
-  var shareToast = document.getElementById("share-toast");
-  var shareTimer = 0;
-  var SHARE_TEXT = {
-    zh: "阿斌的 AI 實驗工廠｜四款免費小遊戲開玩：https://play.muse-ai.cv/ ｜感謝試玩，有問題或想法歡迎在 X 標記 @adarobot666 交流！",
-    en: "Play 4 free mini-games at https://play.muse-ai.cv/ · Thanks for playing — feedback & chat welcome on X @adarobot666!"
-  };
-  var SHARE_UI = {
-    zh: { idle: "分享", copied: "已複製", toast: "已複製分享連結", label: "複製分享連結", fail: "請長按複製連結" },
-    en: { idle: "Share", copied: "Copied!", toast: "Copied!", label: "Copy share link", fail: "Press and hold to copy the link" }
-  };
+  var lobby = 'https://play.muse-ai.cv/';
+  var toast = document.getElementById('share-toast');
+  var dialog = document.getElementById('share-dialog');
+  var field = document.getElementById('share-value');
+  var help = document.getElementById('share-help');
+  var copyInvite = document.getElementById('copy-invite');
+  var timer;
 
-  function currentLang() {
-    return document.documentElement.lang === "en" ? "en" : "zh";
+  function t(zh, en) {
+    return document.documentElement.lang === 'en' ? en : zh;
   }
 
-  function shareCopy() {
-    return SHARE_UI[currentLang()];
+  function clearStatus() {
+    window.clearTimeout(timer);
+    toast.hidden = true;
+    toast.textContent = '';
   }
 
-  function setShareIdle() {
-    var ui = shareCopy();
-    shareButtons.forEach(function (btn) {
-      var label = btn.querySelector(".share-label");
-      btn.classList.remove("is-copied");
-      btn.setAttribute("aria-label", ui.label);
-      if (label) label.textContent = ui.idle;
-    });
+  function notify(text) {
+    toast.textContent = text;
+    toast.hidden = false;
+    timer = window.setTimeout(clearStatus, 2600);
   }
 
-  function showShareFeedback(ok) {
-    if (!shareButtons.length || !shareToast) return;
-    var ui = shareCopy();
-    var message = ok ? ui.toast : ui.fail;
-    shareButtons.forEach(function (btn) {
-      var label = btn.querySelector(".share-label");
-      btn.classList.toggle("is-copied", ok);
-      btn.setAttribute("aria-label", message);
-      if (label) label.textContent = ok ? (btn.classList.contains("share-footer") ? ui.toast : ui.copied) : ui.idle;
-    });
-    shareToast.hidden = false;
-    shareToast.textContent = message;
-    shareToast.classList.add("is-visible");
-    window.clearTimeout(shareTimer);
-    shareTimer = window.setTimeout(function () {
-      shareToast.classList.remove("is-visible");
-      shareToast.hidden = true;
-      setShareIdle();
-    }, 2400);
-  }
-
-  function fallbackCopy(text) {
-    var area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.setAttribute("aria-hidden", "true");
-    area.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;";
-    document.body.appendChild(area);
-    area.focus();
-    area.select();
-    area.setSelectionRange(0, area.value.length);
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    document.body.removeChild(area);
-    return ok;
-  }
-
-  function copyShareText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
-        return fallbackCopy(text);
-      });
+  // Keep the text on screen when clipboard access is unavailable, including in-app browsers.
+  function offerText(value, manual) {
+    field.value = value;
+    help.textContent = manual
+      ? t('無法自動複製。請長按或選取下方文字，手動複製。', 'Couldn’t copy automatically. Press and hold or select the text below to copy it.')
+      : t('複製這段邀請，貼給朋友一起玩。', 'Copy this invitation and send it to a friend.');
+    copyInvite.hidden = manual;
+    if (!dialog.open) dialog.showModal();
+    if (manual) {
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, value.length);
     }
-    return Promise.resolve(fallbackCopy(text));
   }
 
-  function maybeNativeShare(text) {
-    if (!navigator.share) return Promise.resolve(false);
-    var coarse = false;
-    try { coarse = window.matchMedia("(pointer: coarse)").matches; } catch (e) {}
-    if (!coarse) return Promise.resolve(false);
-    return navigator.share({ text: text, url: "https://play.muse-ai.cv/" }).then(function () {
-      return true;
-    }).catch(function () { return false; });
+  async function copyText(value, confirmation) {
+    clearStatus();
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch (error) {
+      offerText(value, true);
+      return;
+    }
+    if (dialog.open) dialog.close();
+    notify(confirmation);
   }
 
-  if (shareButtons.length) {
-    setShareIdle();
-    shareButtons.forEach(function (shareBtn) {
-      shareBtn.addEventListener("click", function () {
-        var text = SHARE_TEXT[currentLang()];
-        copyShareText(text).then(function (ok) {
-          if (ok) {
-            showShareFeedback(true);
-            return;
-          }
-          return maybeNativeShare(text).then(function (shared) {
-            showShareFeedback(shared);
-          });
-        });
-      });
-    });
-    document.querySelectorAll(".languages button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        window.clearTimeout(shareTimer);
-        if (shareToast) {
-          shareToast.classList.remove("is-visible");
-          shareToast.hidden = true;
-        }
-        setShareIdle();
-      });
-    });
+  async function shareArcade() {
+    clearStatus();
+    var message = t(
+      '一起來阿斌的 AI 實驗工廠玩！四款免登入小遊戲，你想先挑戰哪一款？\nX @adarobot666',
+      'Join me at A-Bin’s Arcade! Four free games, no sign-in. Which one will you try first?\nX @adarobot666'
+    );
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ text: message, url: lobby });
+        notify(t('已分享遊戲大廳', 'Arcade shared!'));
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    offerText(message + '\n' + lobby, false);
   }
+
+  document.querySelectorAll('[data-action="share"]').forEach(function (button) {
+    button.addEventListener('click', shareArcade);
+  });
+  document.querySelectorAll('[data-action="copy"]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      copyText(lobby, t('已複製大廳連結', 'Link copied!'));
+    });
+  });
+  copyInvite.addEventListener('click', function () {
+    copyText(field.value, t('已複製邀請文字', 'Invitation copied!'));
+  });
+  document.getElementById('close-share').addEventListener('click', function () {
+    dialog.close();
+  });
 })();
