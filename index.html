@@ -24,6 +24,17 @@
         </svg>
         <span data-en="Follow A-Bin">追蹤阿斌</span>
       </a>
+      <button class="share share-header" id="share" type="button"
+              aria-label="複製分享連結" data-label-en="Copy share link">
+        <svg class="share-icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/>
+        </svg>
+        <svg class="share-check" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.5 10 17.5 19 7"/>
+        </svg>
+        <span class="share-label">分享</span>
+      </button>
       <div class="languages" role="group" aria-label="語言" data-label-en="Language">
         <button type="button" data-lang="zh" lang="zh-Hant-TW" aria-label="繁體中文" aria-pressed="true">中</button>
         <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
@@ -144,7 +155,19 @@
 
   <footer class="wrap">
     <p data-en="A-Bin’s AI Experiment Factory">阿斌的 AI 實驗工廠</p>
+    <button class="share share-footer" id="share-footer" type="button"
+            aria-label="複製分享連結" data-label-en="Copy share link">
+      <svg class="share-icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+        <path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/>
+      </svg>
+      <svg class="share-check" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.5 10 17.5 19 7"/>
+      </svg>
+      <span class="share-label">分享</span>
+    </button>
     <a href="https://x.com/adarobot666" target="_blank" rel="noopener noreferrer" data-en="Follow @adarobot666 on X">在 X 追蹤 @adarobot666</a>
   </footer>
+  <p class="share-toast" id="share-toast" role="status" aria-live="polite" hidden></p>
 </body>
 </html>
