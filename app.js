@@ -1,4 +1,4 @@
-// 繁中／英文切換。只在這台瀏覽器記住語言選擇，不收集、不上傳任何資料。
+// 繁中／英文切換。只在這台瀏覽器記住語言與音效選擇，不收集、不上傳任何資料。
 (function () {
   var KEY = "portal-lang";
   var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-en]"));
@@ -127,5 +127,78 @@
   });
   document.getElementById('close-share').addEventListener('click', function () {
     dialog.close();
+  });
+})();
+
+// Short, locally synthesized cues. Leave navigation and native scrolling alone.
+(function () {
+  var Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  var toggle = document.getElementById("sound");
+  var key = "portal-sound";
+  var enabled = true;
+  var context;
+  var lastTick = -Infinity;
+  try { enabled = localStorage.getItem(key) !== "off"; } catch (e) {}
+  toggle.hidden = false;
+  toggle.setAttribute("aria-pressed", String(enabled));
+
+  function cue(press) {
+    if (!enabled || document.hidden) return;
+    var now = performance.now();
+    if (!press && (now - lastTick < 150 || !context || context.state !== "running")) return;
+    try {
+      if (!context) context = new Audio();
+      if (context.state !== "running") context.resume().catch(function () {});
+      var start = context.currentTime;
+      var end = start + (press ? 0.085 : 0.047);
+      var tone = context.createOscillator();
+      var gain = context.createGain();
+      tone.frequency.setValueAtTime(press ? 465 : 780, start);
+      tone.frequency.exponentialRampToValueAtTime(press ? 760 : 580, end);
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(press ? 0.075 : 0.034, start + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      tone.connect(gain).connect(context.destination);
+      tone.start(start);
+      tone.stop(end);
+      lastTick = now;
+    } catch (e) { /* Audio is optional in embedded browsers. */ }
+  }
+
+  toggle.addEventListener("click", function () {
+    enabled = !enabled;
+    toggle.setAttribute("aria-pressed", String(enabled));
+    try { localStorage.setItem(key, enabled ? "on" : "off"); } catch (e) {}
+    if (enabled) cue(true);
+  });
+
+  // Start mouse feedback before navigation. Taps and keyboard use click so
+  // scrolling on a phone never sounds like a selection.
+  var pressed;
+  document.addEventListener("pointerdown", function (event) {
+    pressed = event.pointerType === "mouse" && event.button === 0 && event.target.closest("a, button");
+    if (pressed && pressed !== toggle) cue(true);
+  });
+  document.addEventListener("click", function (event) {
+    var control = event.target.closest("a, button");
+    if (control && control !== toggle && (event.detail === 0 || control !== pressed)) cue(true);
+    pressed = null;
+  }, true);
+
+  var slideStart;
+  document.querySelectorAll(".game").forEach(function (card) {
+    card.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") cue(false);
+    });
+    card.addEventListener("touchstart", function (event) {
+      slideStart = event.touches.length === 1 ? event.touches[0].clientY : null;
+    }, { passive: true });
+    card.addEventListener("touchmove", function (event) {
+      if (slideStart != null && Math.abs(event.touches[0].clientY - slideStart) >= 18) {
+        cue(false);
+        slideStart = null;
+      }
+    }, { passive: true });
   });
 })();
