@@ -369,15 +369,15 @@ footer.wrap { margin-top: 38px; }
 .specialties .section-heading { flex-wrap: nowrap; min-height: 44px; margin-bottom: 12px; }
 .paris { --accent: #146354; --edge: #0b463c; --tint: #dff5e9; }
 .nightfall { --accent: #333b8d; --edge: #1a205f; --tint: #ebeaff; }
+.collectibles { grid-column: 1 / -1; }
+.pearl { --accent: #08667d; --edge: #094255; --tint: #ddf6fb; }
 .specialties .game { height: auto; flex: 1; }
 .specialties .info { padding: 14px 16px 18px; }
 .specialties .info p { margin-block: 6px; text-wrap: pretty; }
 .specialties .game-name { justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
 .specialties .tag { position: static; box-shadow: none; }
 .specialties h3 { text-wrap: balance; font-size: 21px; }
-#paris-title span { display: inline-block; }
-#paris-title span + span::before { content: " · "; white-space: pre; }
-#paris-save, #nightfall-save { font-size: 14px; font-weight: 600; color: #536075; margin-bottom: 9px; }
+#paris-save, #nightfall-save, #pearl-save { font-size: 14px; font-weight: 600; color: #536075; margin-bottom: 9px; }
 #matchPrivacy {
   color: #333b8d; font-size: 14px; font-weight: 650; min-height: 44px;
   display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -392,7 +392,15 @@ footer.wrap { margin-top: 38px; }
   .specialties .cover { position: relative; }
   .specialties img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 54% 60%; }
   .nightfall img { object-position: 36% 50%; }
-  .specialties .play { min-height: 42px; }
+  .paris img { object-position: 80% 59%; }
+  .specialties .play { min-height: 44px; }
+}
+@media (min-width: 561px) {
+  .specialties .pearl { display: grid; grid-template-columns: min(36%, 302px) minmax(0, 1fr); }
+  .pearl .cover { position: relative; }
+  .pearl .cover img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center; }
+  .pearl .info { align-self: center; }
+  .pearl .play { max-width: 320px; }
 }
 @media (max-width: 1120px) {
   .specialties h3 { font-size: 19px; }
@@ -409,8 +417,8 @@ footer.wrap { margin-top: 38px; }
   #matchPrivacy { min-width: 40px; }
   #matchPrivacy span { display: none; }
   #matchPrivacy svg { width: 22px; height: 22px; }
-  #paris-title span { display: block; }
-  #paris-title span + span::before { content: none; }
+  .specialties .pearl img { aspect-ratio: 8 / 5; }
+  .pearl .play { width: 100%; margin-inline: auto; }
 }
 @media (max-width: 480px) {
   .specialties { gap: 11px; }

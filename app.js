@@ -15,6 +15,7 @@
     document.title = titles[lang];
     document.querySelector('.game.nightfall').search = '?lang=' + lang;
     document.querySelector('.game.paris').search = lang === 'en' ? '?lang=en' : '';
+    document.querySelector('.game.pearl').search = lang === 'en' ? '?lang=en' : '?lang=zh-TW';
     document.querySelectorAll(".languages button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     });
