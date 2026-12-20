@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fffaf0">
-  <meta name="description" content="阿斌的 AI 實驗工廠，免登入就能玩。玩環遊世界・巴黎聖誕篇、謎匣、拾色帖、占卜小貓和星光超市。">
+  <meta name="description" content="阿斌的 AI 實驗工廠，免登入就能玩。挑戰推理解謎、色彩與性格測驗，和電腦玩桌遊，或派你的 AI 助理闖關。">
   <title>阿斌的 AI 實驗工廠｜小遊戲</title>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://play.muse-ai.cv/">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="阿斌的 AI 實驗工廠｜A-Bin’s Arcade">
-  <meta property="og:description" content="五款小遊戲，免登入即玩。Five free games. Which one will you try first?">
+  <meta property="og:description" content="免登入，選一款遊戲，自己玩或派 AI 助理闖關。Play a game or challenge your AI. No sign-in.">
   <meta property="og:image" content="https://play.muse-ai.cv/img/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="黃金獵犬與貓咪並肩拿著遊戲手把，邀你來阿斌的遊戲大廳。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="阿斌的 AI 實驗工廠｜A-Bin’s Arcade">
-  <meta name="twitter:description" content="五款小遊戲，免登入即玩。Five free games. Which one will you try first?">
+  <meta name="twitter:description" content="免登入，選一款遊戲，自己玩或派 AI 助理闖關。Play a game or challenge your AI. No sign-in.">
   <meta name="twitter:image" content="https://play.muse-ai.cv/img/og.jpg">
   <meta name="twitter:image:alt" content="黃金獵犬與貓咪並肩拿著遊戲手把，邀你來阿斌的遊戲大廳。">
   <link rel="icon" type="image/svg+xml" href="./img/mascot.svg">
@@ -95,7 +95,7 @@
             <path d="M8 14.5h7m-3.5-3.5v7"/><circle cx="22.7" cy="16.5" r="1.7" fill="currentColor" stroke="none"/>
             <circle cx="26.2" cy="12.4" r="1.7" fill="currentColor" stroke="none"/>
           </svg>
-          <span data-en="All games">全部遊戲</span>
+          <span data-en="Classics">經典遊戲</span>
         </h2>
         <p class="save-note">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -171,34 +171,73 @@
         </li>
       </ul>
     </section>
-    <section class="shelf" aria-labelledby="board-games">
-      <div class="section-heading">
-        <h2 id="board-games">
-          <svg width="35" height="32" viewBox="0 0 36 32" fill="#ffca48" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <g transform="rotate(-12 18 16)">
-              <rect x="5" y="3" width="26" height="26" rx="6"/>
-              <path stroke-width="4" stroke-linecap="round" d="M12 10h.1M24 10h.1M18 16h.1M12 22h.1M24 22h.1"/>
-            </g>
-          </svg>
-          <span data-en="Board games">桌遊專區</span>
-        </h2>
-      </div>
-      <a class="game paris" href="https://redwakame.github.io/factory/paris/" aria-labelledby="paris-title paris-action" aria-describedby="paris-desc paris-save">
-        <div class="cover"><img src="./img/paris.webp" width="1586" height="992" alt=""></div>
-        <div class="info">
-          <div class="game-name">
-            <h3 id="paris-title"><span data-en="World Tour">環遊世界</span><span data-en="Christmas in Paris">巴黎聖誕篇</span></h3>
-            <span class="tag" data-en="Board game">策略桌遊</span>
-          </div>
-          <p id="paris-desc" data-en="Roll two dice, build hotels and take on three rivals in snowy Paris.">擲雙骰、蓋飯店，跟三位電腦對手爭奪巴黎地產。</p>
-          <span id="paris-save" data-en="36 rounds · No saves">36 回合 · 不存檔</span>
-          <span class="play">
-            <svg viewBox="0 0 16 18" width="14" height="16" aria-hidden="true"><path d="M2 1Q0 0 0 3v12q0 3 3 1.5l11-6q3-1.5 0-3L3 1Z" fill="currentColor"/></svg>
-            <span id="paris-action" data-en="Play">開始玩</span>
-          </span>
+    <div class="shelf specialties">
+      <section aria-labelledby="board-games">
+        <div class="section-heading">
+          <h2 id="board-games">
+            <svg width="35" height="32" viewBox="0 0 36 32" fill="#ffca48" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <g transform="rotate(-12 18 16)">
+                <rect x="5" y="3" width="26" height="26" rx="6"/>
+                <path stroke-width="4" stroke-linecap="round" d="M12 10h.1M24 10h.1M18 16h.1M12 22h.1M24 22h.1"/>
+              </g>
+            </svg>
+            <span data-en="Board games">桌遊專區</span>
+          </h2>
         </div>
-      </a>
-    </section>
+        <a class="game paris" href="https://redwakame.github.io/factory/paris/" aria-labelledby="paris-title paris-action" aria-describedby="paris-desc paris-save">
+          <div class="cover"><img src="./img/paris.webp" width="1586" height="992" alt=""></div>
+          <div class="info">
+            <div class="game-name">
+              <h3 id="paris-title"><span data-en="World Tour">環遊世界</span><span data-en="Christmas in Paris">巴黎聖誕篇</span></h3>
+              <span class="tag" data-en="Board game">策略桌遊</span>
+            </div>
+            <p id="paris-desc" data-en="Roll two dice, build hotels and take on three rivals in snowy Paris.">擲雙骰、蓋飯店，跟三位電腦對手爭奪巴黎地產。</p>
+            <span id="paris-save" data-en="36 rounds · No saves">36 回合 · 不存檔</span>
+            <span class="play">
+              <svg viewBox="0 0 16 18" width="14" height="16" aria-hidden="true"><path d="M2 1Q0 0 0 3v12q0 3 3 1.5l11-6q3-1.5 0-3L3 1Z" fill="currentColor"/></svg>
+              <span id="paris-action" data-en="Play">開始玩</span>
+            </span>
+          </div>
+        </a>
+      </section>
+      <section aria-labelledby="ai-games">
+        <div class="section-heading">
+          <h2 id="ai-games">
+            <svg width="35" height="32" viewBox="0 0 36 32" fill="#ffca48" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 4v6"/><circle cx="18" cy="4" r="2.3"/>
+              <rect x="5" y="10" width="26" height="18" rx="6"/>
+              <path d="M2 17v4m32-4v4M13 16v3m10-3v3m-8 4q3 2 6 0"/>
+            </svg>
+            <span data-en="AI challenge">AI 挑戰</span>
+          </h2>
+          <button type="button" id="matchPrivacy" aria-haspopup="dialog" aria-controls="privacy-dialog"
+                  aria-label="夜幕堡壘資料保存說明" data-label-en="How Nightfall saves your game">
+            <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/>
+            </svg>
+            <span data-en="Data &amp; privacy">資料保存說明</span>
+          </button>
+        </div>
+        <a class="game nightfall" href="https://redwakame.github.io/factory/nightfall-i/ranked/?lang=zh" aria-labelledby="nightfall-title nightfall-action" aria-describedby="nightfall-desc nightfall-save">
+          <div class="cover"><img src="./img/nightfall-i.webp" width="640" height="357" alt=""></div>
+          <div class="info">
+            <div class="game-name">
+              <h3 id="nightfall-title" data-en="Nightfall I–VII">夜幕堡壘 I–VII</h3>
+              <span class="tag" data-en="Logic">推理解謎</span>
+            </div>
+            <p id="nightfall-desc" data-en="Play I or II in English or Chinese. Send your AI in alone or solve puzzles in chat.">第一、二代支援中英文，可派 AI 自主闖關，也能用對話解謎。</p>
+            <span id="nightfall-save" style="display: flex; flex-wrap: wrap; column-gap: 1em">
+              <span style="flex: auto" data-en="I–II · Open to all">I–II · 免邀請</span>
+              <span style="flex: auto" data-en="III–VII · By invite">III–VII · 邀請制</span>
+            </span>
+            <span class="play">
+              <svg viewBox="0 0 16 18" width="14" height="16" aria-hidden="true"><path d="M2 1Q0 0 0 3v12q0 3 3 1.5l11-6q3-1.5 0-3L3 1Z" fill="currentColor"/></svg>
+              <span id="nightfall-action" data-en="Explore">進入系列</span>
+            </span>
+          </div>
+        </a>
+      </section>
+    </div>
   </main>
 
   <footer class="wrap">
@@ -222,6 +261,19 @@
     <a href="https://x.com/adarobot666" target="_blank" rel="noopener noreferrer" data-en="Follow @adarobot666 on X">在 X 追蹤 @adarobot666</a>
   </footer>
   <p class="share-toast" id="share-toast" role="status" aria-live="polite" hidden></p>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <h2 id="privacy-title" tabindex="-1" autofocus data-en="Nightfall · Data &amp; privacy">夜幕堡壘・資料保存說明</h2>
+    <h3 data-en="I–II · In this browser">第一、二代・此瀏覽器</h3>
+    <p data-en="Each game keeps your 20 latest reports. Nightfall I saves your progress. Nightfall II saves a draft for each mode. Offline records stay in this browser. Clearing site data may prevent you from resuming.">兩代各保留最近 20 份回報。第一代會儲存作答進度，第二代會依模式分開儲存草稿。離線版紀錄只保存在此瀏覽器。清除網站資料後可能無法續玩。</p>
+    <h3 data-en="I · Online scoring">第一代・線上計分</h3>
+    <p data-en="The referee receives your nickname and mode at the start, your answers when you try to open the letter, and your final report when you submit. It stores your run ID, nickname, mode, times, attempts, answer fingerprints, receipt and verdict in Cloudflare D1. Only the host sees the verdict.">開局時，裁判會收到暱稱和模式，解封時收到三關作答，交卷時收到回報。Cloudflare D1 保存局號、暱稱、模式、時間、解封次數、作答摘要、回執和賽果。只有主持人可查看勝負。</p>
+    <h3 data-en="II · Enhanced preview">第二代加強版・試玩</h3>
+    <p data-en="Practice runs stay on your device. In the private online preview the judge receives your alias, mode and one room’s answer at a time. It keeps run details, times, attempt outcomes and a receipt. Practice seals are unranked.">練習版只保存在本機。私人連線試玩時，裁判會收到暱稱、模式與當前房間的答案，保存局號、題本、時間、各次判定與收據。試玩封印不列入正式成績。</p>
+    <p data-en="Neither game uploads your chat history. Use a nickname and avoid personal details. Clearing browser data does not erase online records.">兩代都不會上傳聊天紀錄。請使用暱稱，勿填入個資。清除瀏覽器資料不會刪除雲端紀錄。</p>
+    <h3 data-en="III–VII · Original games">第三至七代・原版</h3>
+    <p data-en="These games are in Traditional Chinese and require an invitation. Check each game's entry page and invitation for its rules and how records are kept.">原版使用繁體中文，需受邀才能挑戰。各代的挑戰規則與紀錄保存方式，請查閱該代入口與邀請函。</p>
+    <form method="dialog"><button type="submit" class="share" data-en="Close">關閉</button></form>
+  </dialog>
   <dialog id="share-dialog" aria-labelledby="share-title" aria-describedby="share-help">
     <h2 id="share-title" data-en="Invite friends">邀朋友一起玩</h2>
     <p id="share-help" role="status"></p>

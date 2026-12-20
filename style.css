@@ -359,42 +359,68 @@ footer.wrap { margin-top: 38px; }
   h2 { gap: 5px; font-size: 19px; }
 }
 
-/* Standalone board game below the original game grid. */
-.paris {
-  --accent: #146354; --edge: #0b463c; --tint: #dff5e9;
+/* Keep the original game grid intact. Additional categories wrap in pairs. */
+.specialties {
   display: grid;
-  grid-template-columns: 30% minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
-.paris .cover { position: relative; min-height: 164px; background: #10285a; }
-.paris img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 54% 60%; }
-.paris .info {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 28%;
-  align-content: center;
-  column-gap: 20px;
-  padding-inline: clamp(18px, 2.2vw, 32px);
-}
-.paris .game-name { justify-content: flex-start; gap: 12px; flex-wrap: wrap; }
-.paris .tag { position: static; box-shadow: none; }
-.paris .info p { margin-block: 8px 4px; text-wrap: pretty; }
+.specialties section { display: flex; flex-direction: column; min-width: 0; }
+.specialties .section-heading { flex-wrap: nowrap; min-height: 44px; margin-bottom: 12px; }
+.paris { --accent: #146354; --edge: #0b463c; --tint: #dff5e9; }
+.nightfall { --accent: #333b8d; --edge: #1a205f; --tint: #ebeaff; }
+.specialties .game { height: auto; flex: 1; }
+.specialties .info { padding: 14px 16px 18px; }
+.specialties .info p { margin-block: 6px; text-wrap: pretty; }
+.specialties .game-name { justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
+.specialties .tag { position: static; box-shadow: none; }
+.specialties h3 { text-wrap: balance; font-size: 21px; }
 #paris-title span { display: inline-block; }
 #paris-title span + span::before { content: " · "; white-space: pre; }
-#paris-save { font-size: 14px; font-weight: 600; color: #536075; }
-.paris .play { grid-column: 2; grid-row: 1 / 4; margin: auto 0; }
-@media (max-width: 960px) {
-  .paris { grid-template-columns: 38% minmax(0, 1fr); }
-  .paris .info { display: flex; justify-content: center; padding: 14px 16px 17px; }
-  .paris .play { margin-top: 10px; }
-  .paris .game-name { gap: 6px; }
-  .paris .tag { display: none; }
+#paris-save, #nightfall-save { font-size: 14px; font-weight: 600; color: #536075; margin-bottom: 9px; }
+#matchPrivacy {
+  color: #333b8d; font-size: 14px; font-weight: 650; min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
 }
-@media (max-width: 600px) {
-  .paris { grid-template-columns: 46% minmax(0, 1fr); }
-  .paris .cover { min-height: 0; }
-  .paris .info { padding: 11px 10px 14px; gap: 4px; text-align: center; }
-  .paris .game-name { justify-content: center; }
+#matchPrivacy:hover { text-decoration: underline; }
+#privacy-dialog { width: min(92%, 520px); max-height: 90svh; overflow-y: auto; }
+#privacy-dialog h3 { margin-top: 18px; font-size: 17px; color: #333b8d; }
+#privacy-dialog p { margin-top: 5px; font-size: 15px; }
+#privacy-dialog button { margin-left: auto; }
+@media (min-width: 761px) {
+  .specialties .game { display: grid; grid-template-columns: 38% minmax(0, 1fr); }
+  .specialties .cover { position: relative; }
+  .specialties img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 54% 60%; }
+  .nightfall img { object-position: 36% 50%; }
+  .specialties .play { min-height: 42px; }
+}
+@media (max-width: 1120px) {
+  .specialties h3 { font-size: 19px; }
+  .specialties .tag { display: none; }
+  .specialties .info p { font-size: 15px; }
+}
+@media (max-width: 760px) {
+  .specialties { gap: 14px; }
+  .specialties .section-heading { margin-bottom: 8px; }
+  .specialties .info { padding: 12px 12px 15px; }
+  .specialties img { aspect-ratio: 640 / 357; object-fit: cover; }
+  .specialties .game-name { justify-content: center; }
+  .specialties .info { text-align: center; }
+  #matchPrivacy { min-width: 40px; }
+  #matchPrivacy span { display: none; }
+  #matchPrivacy svg { width: 22px; height: 22px; }
   #paris-title span { display: block; }
   #paris-title span + span::before { content: none; }
-  .paris .info p { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; margin: 0; }
-  .paris .play { margin-top: 4px; }
+}
+@media (max-width: 480px) {
+  .specialties { gap: 11px; }
+  .specialties .section-heading { gap: 0; }
+  .specialties .info { padding: 10px 8px 13px; gap: 7px; }
+  .specialties h3 { font-size: 18px; }
+  .specialties h3:lang(en) { font-size: 16px; }
+  .specialties .game-name { flex: 1; }
+  #paris-save, #nightfall-save { font-size: 12px; margin: 0; }
+  .specialties h2:lang(en) svg { display: none; }
+  .specialties h2:lang(en) { font-size: 17px; letter-spacing: -.03em; }
+  #matchPrivacy { min-width: 32px; }
 }
