@@ -109,6 +109,21 @@ dialog .share-actions { margin-top: 18px; justify-content: flex-end; flex-wrap: 
   color: #fffbee;
   box-shadow: 0 5px 0 #19254718;
 }
+#sound {
+  position: absolute;
+  z-index: 1;
+  right: clamp(8px, 1.4vw, 18px);
+  top: clamp(8px, 1.4vw, 18px);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #08163ed9;
+  border: 1px solid #fff6cfaa;
+  color: #fff6cf;
+}
+#sound svg { display: block; margin: auto; }
+#sound:focus-visible { outline-color: #ffda78; }
+#sound[aria-pressed="true"] .quiet, #sound[aria-pressed="false"] .waves { display: none; }
 .banner {
   position: absolute;
   inset: 0;
@@ -156,13 +171,29 @@ h2 { gap: 12px; font-size: 27px; line-height: 1.3; font-weight: 850; }
   display: grid;
   padding: 0;
   list-style: none;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  reading-flow: grid-rows;
+}
+.games > li { min-width: 0; }
+.games .cover img { aspect-ratio: 640 / 357; object-fit: cover; }
+@media (min-width: 1161px) {
+  .games .info { padding-inline: 12px; }
+  .games h3 { font-size: 22px; }
+  .games h3:lang(en) { font-size: 17px; }
+  .games .tag { padding-inline: 7px; }
+}
+@media (max-width: 1160px) {
+  .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .slot-pearl { grid-area: 2 / 1; }
+  .games h3:lang(en) { font-size: clamp(17px, 2.2vw, 20px); }
 }
 .mystery { --accent: #c03f2e; --edge: #942b23; --tint: #ffebe1; }
 .hue { --accent: #395bc3; --edge: #263f94; --tint: #e6eeff; }
 .fortune { --accent: #7743bc; --edge: #512899; --tint: #f2e8ff; }
 .market { --accent: #00776b; --edge: #005349; --tint: #d8f6ea; }
+.pearl { --accent: #08667d; --edge: #094255; --tint: #ddf6fb; }
 .game {
   display: flex;
   flex-direction: column;
@@ -243,7 +274,7 @@ footer.wrap { margin-top: 38px; }
   .bar .share-actions { gap: 4px; }
 }
 @media (max-width: 960px) {
-  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .games { gap: 16px; }
   .info { padding: 16px 18px 20px; }
   h3 { font-size: 23px; }
   .bar { gap: 14px; }
@@ -274,7 +305,11 @@ footer.wrap { margin-top: 38px; }
   h1:lang(en) { font-size: 4.7vw; }
   .shelf { margin-top: 24px; }
   .section-heading { margin-bottom: 13px; }
-  .games { gap: 14px; }
+  /* Two cards per row. Center the last card without stretching its cover. */
+  .games { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .games > li { grid-column: span 2; }
+  .games .slot-pearl { grid-area: 2 / 1 / auto / span 2; }
+  .games .slot-fortune { grid-area: 3 / 2 / auto / span 2; }
   .game { border-radius: 17px; }
   .info { padding: 12px 12px 15px; }
 }
@@ -342,7 +377,7 @@ footer.wrap { margin-top: 38px; }
     margin: 0;
   }
   .games { gap: 14px 11px; }
-  h3:lang(en) { font-size: 17px; line-height: 1.14; }
+  .games h3:lang(en) { font-size: 17px; line-height: 1.14; }
   .game-name:lang(en) { flex: 1; }
   .play { font-size: 16px; min-height: 44px; border-radius: 11px; gap: 7px; }
   .play svg { width: 12px; }
@@ -354,12 +389,12 @@ footer.wrap { margin-top: 38px; }
   .brand img { display: none; }
   .shuffle:not([hidden]) { padding-inline: 8px; gap: 4px; }
   .shuffle svg { width: 18px; }
-  .info { padding-inline: 8px; }
-  h3:lang(en) { font-size: 16px; }
+  .games .info { padding-inline: 8px; }
+  .games h3:lang(en) { font-size: 16px; }
   h2 { gap: 5px; font-size: 19px; }
 }
 
-/* Keep the original game grid intact. Additional categories wrap in pairs. */
+/* Board games and AI challenges share the second shelf. */
 .specialties {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -369,15 +404,13 @@ footer.wrap { margin-top: 38px; }
 .specialties .section-heading { flex-wrap: nowrap; min-height: 44px; margin-bottom: 12px; }
 .paris { --accent: #146354; --edge: #0b463c; --tint: #dff5e9; }
 .nightfall { --accent: #333b8d; --edge: #1a205f; --tint: #ebeaff; }
-.collectibles { grid-column: 1 / -1; }
-.pearl { --accent: #08667d; --edge: #094255; --tint: #ddf6fb; }
 .specialties .game { height: auto; flex: 1; }
 .specialties .info { padding: 14px 16px 18px; }
 .specialties .info p { margin-block: 6px; text-wrap: pretty; }
 .specialties .game-name { justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
 .specialties .tag { position: static; box-shadow: none; }
 .specialties h3 { text-wrap: balance; font-size: 21px; }
-#paris-save, #nightfall-save, #pearl-save { font-size: 14px; font-weight: 600; color: #536075; margin-bottom: 9px; }
+#paris-save, #nightfall-save { font-size: 14px; font-weight: 600; color: #536075; margin-bottom: 9px; }
 #matchPrivacy {
   color: #333b8d; font-size: 14px; font-weight: 650; min-height: 44px;
   display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -395,13 +428,6 @@ footer.wrap { margin-top: 38px; }
   .paris img { object-position: 80% 59%; }
   .specialties .play { min-height: 44px; }
 }
-@media (min-width: 561px) {
-  .specialties .pearl { display: grid; grid-template-columns: min(36%, 302px) minmax(0, 1fr); }
-  .pearl .cover { position: relative; }
-  .pearl .cover img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center; }
-  .pearl .info { align-self: center; }
-  .pearl .play { max-width: 320px; }
-}
 @media (max-width: 1120px) {
   .specialties h3 { font-size: 19px; }
   .specialties .tag { display: none; }
@@ -414,11 +440,9 @@ footer.wrap { margin-top: 38px; }
   .specialties img { aspect-ratio: 640 / 357; object-fit: cover; }
   .specialties .game-name { justify-content: center; }
   .specialties .info { text-align: center; }
-  #matchPrivacy { min-width: 40px; }
+  #matchPrivacy { min-width: 44px; }
   #matchPrivacy span { display: none; }
   #matchPrivacy svg { width: 22px; height: 22px; }
-  .specialties .pearl img { aspect-ratio: 8 / 5; }
-  .pearl .play { width: 100%; margin-inline: auto; }
 }
 @media (max-width: 480px) {
   .specialties { gap: 11px; }
@@ -430,5 +454,5 @@ footer.wrap { margin-top: 38px; }
   #paris-save, #nightfall-save { font-size: 12px; margin: 0; }
   .specialties h2:lang(en) svg { display: none; }
   .specialties h2:lang(en) { font-size: 17px; letter-spacing: -.03em; }
-  #matchPrivacy { min-width: 32px; }
+  .specialties h2 { gap: 4px; }
 }
